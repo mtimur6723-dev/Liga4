@@ -1,14 +1,12 @@
+
 name: Build APK
-        run: |
-          GRADLEW=$(find project -type f -name gradlew | head -n 1)
-          if [ -z "$GRADLEW" ]; then
-            echo "Файл gradlew не найден"
-            exit 1
-          fi
-          PROJECT_DIR=$(dirname "$GRADLEW")
-          cd "$PROJECT_DIR"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Liga4_Android_Project_Phone.zip'
+      - '.github/workflows/build.yml'
 
 jobs:
   build:
@@ -27,15 +25,21 @@ jobs:
       - name: Extract project
         run: |
           unzip -o Liga4_Android_Project_Phone.zip -d project
-          cd project
-          find . -maxdepth 3 -type f | head -100
+          echo "Ищем Gradle Wrapper..."
+          find project -name gradlew -type f
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build APK
         run: |
-          cd project
+          GRADLEW="$(find project -type f -name gradlew -print -quit)"
+          if [ -z "$GRADLEW" ]; then
+            echo "Файл gradlew не найден"
+            exit 1
+          fi
+          PROJECT_DIR="$(dirname "$GRADLEW")"
+          cd "$PROJECT_DIR"
           chmod +x gradlew
           ./gradlew assembleDebug
 
