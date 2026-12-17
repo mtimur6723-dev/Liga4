@@ -1,11 +1,14 @@
-name: Build APK
-
-on:
-  workflow_dispatch:
-  push:
-    paths:
-      - 'Liga4_Android_Project_Phone.zip'
-      - '.github/workflows/build.yml'
+      - name: Build APK
+        run: |
+          GRADLEW=$(find project -type f -name gradlew | head -n 1)
+          if [ -z "$GRADLEW" ]; then
+            echo "Файл gradlew не найден"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$GRADLEW")
+          cd "$PROJECT_DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
 jobs:
   build:
