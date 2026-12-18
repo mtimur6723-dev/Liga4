@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip
         run: unzip -q Liga4_project_v3.zip -d proj
-      - uses: actions/setup-java@v
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
